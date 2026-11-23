@@ -129,6 +129,12 @@ export function confirmHelpNowPayment(input: { razorpayOrderId: string; razorpay
   );
 }
 
+// Checkout said the payment failed: the booking stays with our team as a call
+// to follow up, marked "payment failed". Best effort — never blocks the form.
+export function reportHelpNowPaymentFailed(razorpayOrderId: string, reason: string) {
+  return post<{ recorded: boolean }>(`${BOOKINGS_URL}/payment-failed`, { razorpayOrderId, reason: reason.slice(0, 300) }, "").catch(() => undefined);
+}
+
 // WhatsApp OTP for the phone numbers on a booking. A verified number returns
 // a token the booking is sent with.
 export function requestHelpNowOtp(phone: string) {

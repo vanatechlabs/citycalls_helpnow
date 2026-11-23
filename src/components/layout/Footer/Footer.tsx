@@ -65,6 +65,7 @@ export function Footer() {
     { label: "Services", href: "#services" },
     { label: "How It Works", href: "#how-it-works" },
     { label: "Happy Reviews", href: "#reviews" },
+    { label: "Contact Us", href: "/contact" },
     { label: "Terms & Conditions", href: "#" },
     { label: "Privacy Policy", href: "#" },
     { label: "Refund & Cancellation", href: "#" },
@@ -278,8 +279,14 @@ export function Footer() {
               </motion.li>
               <motion.li variants={staggerItem} className="flex gap-2.5 items-start">
                 <MapPin size={17} className="text-[#f5a623] shrink-0 mt-0.5" />
-                <span className="text-white/80 leading-relaxed max-w-[200px]">
-                  Raj Nagar, Ghaziabad, Uttar Pradesh 201002
+                <span className="text-white/80 leading-relaxed max-w-[220px]">
+                  First Floor, A 24, A Block, Sector 63, Noida, Uttar Pradesh 201301
+                </span>
+              </motion.li>
+              <motion.li variants={staggerItem} className="flex gap-2.5 items-start">
+                <MapPin size={17} className="text-[#f5a623] shrink-0 mt-0.5" />
+                <span className="text-white/80 leading-relaxed max-w-[220px]">
+                  Sector 10, Raj Nagar, Ghaziabad, Uttar Pradesh 201002
                 </span>
               </motion.li>
             </motion.ul>

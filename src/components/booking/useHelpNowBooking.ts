@@ -5,7 +5,7 @@ import type { HelpNowService } from "@/data/helpNowServices";
 import {
   EXTRA_TIME_OPTIONS,
   HelpNowApiError,
-  confirmHelpNowPayment,
+  confirmHelpNowPayment, reportHelpNowPaymentFailed,
   createHelpNowBooking,
   fetchHelpNowQuote,
   lookupPincode,
@@ -456,7 +456,10 @@ export function useHelpNowBooking(service: HelpNowService, onSummaryChange?: (su
             },
           },
         },
-        (message) => setError(message)
+        (message) => {
+          setError(message);
+          void reportHelpNowPaymentFailed(checkout.orderId, message);
+        }
       );
     } catch (err) {
       showServerError(err);
