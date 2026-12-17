@@ -37,8 +37,10 @@ export async function fetchHelpNowSeo(path: string): Promise<HelpNowSeoMeta | nu
   }
 }
 
-// Pulls property/name → content out of pasted <meta ...> tags, e.g.
-// <meta property="og:title" content="..."> → { "og:title": "..." }.
+// Pulls property/name → content out of the admin's pasted OG / Twitter tags,
+// written either as <meta> tags or as one "key: value" per line:
+//   <meta property="og:title" content="..."> → { "og:title": "..." }
+//   og:title: ...                            → { "og:title": "..." }
 function parseMetaTags(html?: string): Record<string, string> {
   const tags: Record<string, string> = {};
   if (!html) return tags;
@@ -46,6 +48,11 @@ function parseMetaTags(html?: string): Record<string, string> {
     const key = /\b(?:property|name)\s*=\s*["']([^"']+)["']/i.exec(tag)?.[1]?.toLowerCase();
     const content = /\bcontent\s*=\s*["']([^"']*)["']/i.exec(tag)?.[1];
     if (key && content !== undefined) tags[key] = content;
+  }
+  // The key ends at the first ": " or "=" (og:image:width: 1200 → og:image:width).
+  for (const line of html.replace(/<meta\b[^>]*>/gi, "\n").split(/\r?\n/)) {
+    const match = /^\s*((?:og|twitter|article|fb):[^\s=]+?)\s*(?:=|:\s)\s*(.+?)\s*$/i.exec(line);
+    if (match) tags[match[1].toLowerCase()] ??= match[2].replace(/^(["'])(.*)\1$/, "$2");
   }
   return tags;
 }
