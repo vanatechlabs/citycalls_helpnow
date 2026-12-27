@@ -8,7 +8,7 @@ const METHODS: { id: PaymentMethod; name: string; desc: string; icon: typeof QrC
   { id: "upi", name: "UPI / Instant QR", desc: "Google Pay, PhonePe, Paytm, BHIM UPI", icon: QrCode, recommended: true },
   { id: "card", name: "Credit / Debit Card", desc: "Visa, Mastercard, RuPay, Maestro", icon: CreditCard },
   { id: "netbanking", name: "Net Banking", desc: "All major Indian banks supported", icon: Building2 },
-  { id: "cod", name: "Pay After Service", desc: "Pay cash or UPI after maid finishes work", icon: Banknote },
+  { id: "cod", name: "Pay After Service", desc: "Pay cash or UPI after your house help finishes work", icon: Banknote },
 ];
 
 // Payment: UPI / card / net banking open Razorpay Checkout on that tab;
@@ -18,7 +18,7 @@ export function Step5({ b, onClose, closeLabel = "Back to Homepage" }: { b: Help
 
   if (confirmation) {
     return (
-      <div className="bg-white rounded-xl p-8 text-center flex flex-col items-center justify-center min-h-[420px]">
+      <div className="bg-white rounded-xl p-8 text-center flex flex-col items-center justify-center min-h-105">
         <div className="w-24 h-24 mb-4">
           <DotLottieReact src="https://lottie.host/b43fbb7e-5f4c-420a-b516-1e9cd26810ec/gf22SDhjCv.lottie" loop={false} autoplay />
         </div>
@@ -27,7 +27,7 @@ export function Step5({ b, onClose, closeLabel = "Back to Homepage" }: { b: Help
           Booking Confirmed!
         </div>
 
-        <h3 className="text-2xl font-bold text-slate-900 mb-1">Maid Service Booked Successfully!</h3>
+        <h3 className="text-2xl font-bold text-slate-900 mb-1">House Help Service Booked Successfully!</h3>
         <p className="text-slate-500 text-xs max-w-sm mb-6 leading-relaxed">
           Your booking ID is <strong className="text-slate-900">{confirmation.registrationNo}</strong>. Our team will call you shortly to confirm
           your helper, and the details are on their way to your WhatsApp.
@@ -148,6 +148,9 @@ export function Step5({ b, onClose, closeLabel = "Back to Homepage" }: { b: Help
             "Confirm Booking"
           )}
         </button>
+        <p className="w-full text-right text-[11px] text-slate-500">
+          <span className="text-[13px] text-black" style={{ fontFamily: "Arial, sans-serif" }}>ClapPro</span> · house help services…by CityCalls
+        </p>
       </div>
     </div>
   );

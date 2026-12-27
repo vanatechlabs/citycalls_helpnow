@@ -74,9 +74,9 @@ export function HelpNowQuickBook({ open, onClose }: { open: boolean; onClose: ()
 
 function SidePanel() {
   return (
-    <div className="relative flex h-full flex-col overflow-hidden bg-gradient-to-b from-[#fff4dc] via-[#fffaf0] to-white px-7 pt-7">
+    <div className="relative flex h-full flex-col overflow-hidden bg-linear-to-b from-[#fff4dc] via-[#fffaf0] to-white px-7 pt-7">
       <span aria-hidden className="pointer-events-none absolute -right-24 top-16 h-64 w-64 rounded-full bg-white/60" />
-      <span aria-hidden className="pointer-events-none absolute -left-16 bottom-10 h-56 w-56 rounded-full bg-[#f5a623]/[0.06]" />
+      <span aria-hidden className="pointer-events-none absolute -left-16 bottom-10 h-56 w-56 rounded-full bg-[#f5a623]/6" />
 
       <div className="relative">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f5a623]/15 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#8a5608] shadow-[0_4px_14px_-6px_rgba(245,166,35,0.6)] ring-1 ring-[#f5a623]/25">
@@ -85,8 +85,8 @@ function SidePanel() {
         </span>
 
         <h3 className="mt-4 text-[34px] font-extrabold leading-[1.08] tracking-tight text-ink">
-          Book a<br />
-          Maid in<br />
+          Book<br />
+          House Help in<br />
           <span className="text-[#e08e0b]">30 Seconds</span>
         </h3>
         <svg aria-hidden viewBox="0 0 140 12" className="mt-1.5 h-2.5 w-28" fill="none">
@@ -173,7 +173,7 @@ function QuickBookDialog({ page, onClose }: { page: string; onClose: () => void 
   }
 
   return (
-    <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 md:p-6" role="dialog" aria-modal="true" aria-labelledby="hn-quick-book-title">
+    <div className="fixed inset-0 z-200 flex items-center justify-center p-4 md:p-6" role="dialog" aria-modal="true" aria-labelledby="hn-quick-book-title">
       <motion.div
         initial={{ opacity: 0, backdropFilter: "blur(0px)" }}
         animate={{ opacity: 1, backdropFilter: "blur(8px)" }}
@@ -187,7 +187,7 @@ function QuickBookDialog({ page, onClose }: { page: string; onClose: () => void 
         animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
         exit={{ opacity: 0, y: 16, scale: 0.97, filter: "blur(6px)" }}
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className="relative flex max-h-[90vh] w-[95vw] max-w-[860px] flex-col overflow-hidden rounded-md bg-white md:flex-row"
+        className="relative flex max-h-[90vh] w-[95vw] max-w-215 flex-col overflow-hidden rounded-md bg-white md:flex-row"
         style={{ boxShadow: "rgba(0, 0, 0, 0.02) 0px 1px 3px 0px, rgba(27, 31, 35, 0.15) 0px 0px 0px 1px" }}
       >
         <button
@@ -199,13 +199,13 @@ function QuickBookDialog({ page, onClose }: { page: string; onClose: () => void 
           <X className="h-5 w-5" strokeWidth={1.5} />
         </button>
 
-        <div className="hidden w-[36%] min-w-[280px] border-r border-black/5 md:block">
+        <div className="hidden w-[36%] min-w-70 border-r border-black/5 md:block">
           <SidePanel />
         </div>
 
         <div data-lenis-prevent className="relative flex-1 overflow-y-auto p-6 pt-5 md:p-8 md:pt-6">
           <div className="pointer-events-none absolute right-16 top-1 z-10">
-            <DotLottieReact src={HELPER_LOTTIE} loop autoplay className="h-[64px] w-[64px]" />
+            <DotLottieReact src={HELPER_LOTTIE} loop autoplay className="h-16 w-16" />
           </div>
 
           <div className="mb-5 pr-24">
@@ -227,13 +227,13 @@ function QuickBookDialog({ page, onClose }: { page: string; onClose: () => void 
               </span>
             </h2>
             <p className="mt-1.5 text-xs font-medium text-ink/60">
-              Verified maids <span className="mx-1 inline-block h-1 w-1 rounded-full bg-black/20 align-middle" /> We call you back to confirm
+              Verified house help <span className="mx-1 inline-block h-1 w-1 rounded-full bg-black/20 align-middle" /> We call you back to confirm
             </p>
           </div>
 
           <div className={`relative overflow-hidden rounded-xl ${done ? "border-2 border-green-500 bg-green-50 shadow-lg" : "border border-black/10 bg-white"}`}>
             {done ? (
-              <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} className="flex min-h-[460px] flex-col items-center justify-center p-8 text-center md:p-12">
+              <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} className="flex min-h-115 flex-col items-center justify-center p-8 text-center md:p-12">
                 <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.2, type: "spring", stiffness: 200 }}>
                   <CheckCircle className="mb-6 h-24 w-24 text-green-500" />
                 </motion.div>
@@ -317,7 +317,7 @@ function QuickBookDialog({ page, onClose }: { page: string; onClose: () => void 
                         onChange={(e) => setMessage(e.target.value)}
                         maxLength={500}
                         rows={3}
-                        placeholder="e.g. Need a maid for 3 hours tomorrow morning"
+                        placeholder="e.g. Need house help for 3 hours tomorrow morning"
                         className={`${INPUT} resize-none`}
                       />
                     </div>
@@ -326,7 +326,7 @@ function QuickBookDialog({ page, onClose }: { page: string; onClose: () => void 
                   {error && <p className="mt-3 rounded border border-red-200 bg-red-50 px-3 py-2 text-[11px] font-semibold text-red-600">{error}</p>}
                 </form>
 
-                <div className="flex flex-col justify-between gap-3 border-t border-black/5 bg-black/[0.01] p-4 md:flex-row md:items-center">
+                <div className="flex flex-col justify-between gap-3 border-t border-black/5 bg-black/1 p-4 md:flex-row md:items-center">
                   <div className="flex items-center justify-center gap-1.5 text-blue-600 md:justify-start">
                     <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
                     <span className="text-[10px] font-medium">Your information is 100% secure and will never be shared.</span>
@@ -390,7 +390,7 @@ function ServicePicker({ selected, isSelected, onToggle }: {
         tabIndex={0}
         onClick={() => setOpen((v) => !v)}
         onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), setOpen((v) => !v))}
-        className={`${INPUT} flex min-h-[34px] cursor-pointer items-center justify-between gap-2 text-left ${open ? "border-[#f5a623]" : ""}`}
+        className={`${INPUT} flex min-h-8.5 cursor-pointer items-center justify-between gap-2 text-left ${open ? "border-[#f5a623]" : ""}`}
         aria-haspopup="listbox"
         aria-expanded={open}
       >

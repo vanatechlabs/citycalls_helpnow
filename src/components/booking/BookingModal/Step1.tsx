@@ -46,7 +46,7 @@ function Stepper({ value, min, max, onChange, label, unit }: { value: number; mi
   );
 }
 
-// Service & Hours: home size, maids, hours, optional extra time and the
+// Service & Hours: home size, helpers, hours, optional extra time and the
 // tasks for this service.
 export function Step1({ b }: { b: HelpNowBooking }) {
   const { service } = b;
@@ -71,7 +71,7 @@ export function Step1({ b }: { b: HelpNowBooking }) {
           <div>
             <h3 className="flex items-center gap-2 text-[16px] font-semibold text-slate-900">
               <Users className="h-4 w-4 text-[#f5a623]" />
-              Select Maids & Duration
+              Select Helpers & Duration
             </h3>
             <p className="mt-0.5 text-[11px] font-medium text-slate-500">Choose your home, helpers, hours and what needs doing.</p>
           </div>
@@ -87,7 +87,7 @@ export function Step1({ b }: { b: HelpNowBooking }) {
                 <button key={opt.id} type="button" aria-pressed={b.property.id === opt.id} onClick={() => b.chooseProperty(opt.id)} className={optionClass(b.property.id === opt.id)}>
                   <span className="block text-[11.5px] font-semibold leading-tight">{opt.name}</span>
                   <span className="mt-0.5 block text-[9.5px] font-medium text-slate-400">
-                    {opt.maids} maid{opt.maids > 1 ? "s" : ""}
+                    {opt.maids} helper{opt.maids > 1 ? "s" : ""}
                   </span>
                 </button>
               ))}
@@ -95,8 +95,8 @@ export function Step1({ b }: { b: HelpNowBooking }) {
           </Field>
 
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            <Field label={<>Number of Maids <span className="text-red-500">*</span></>} aside={<span className="text-[10px] font-medium text-slate-400">{b.property.name} usually needs {b.property.maids}</span>}>
-              <Stepper value={b.helpers} min={1} max={MAX_HELPERS} onChange={b.changeHelpers} label="maids" unit="Maid" />
+            <Field label={<>Number of Helpers <span className="text-red-500">*</span></>} aside={<span className="text-[10px] font-medium text-slate-400">{b.property.name} usually needs {b.property.maids}</span>}>
+              <Stepper value={b.helpers} min={1} max={MAX_HELPERS} onChange={b.changeHelpers} label="helpers" unit="Helper" />
             </Field>
             <Field
               label={<>Working Hours <span className="text-red-500">*</span></>}
@@ -189,7 +189,7 @@ export function Step1({ b }: { b: HelpNowBooking }) {
           <div className="flex flex-wrap items-baseline gap-1.5">
             <span className="text-lg font-semibold text-emerald-600">₹{b.subtotal}</span>
             <span className="text-[11px] font-medium text-slate-500">
-              ({b.helpers} maid{b.helpers > 1 ? "s" : ""} · {b.hours} hr{b.hours > 1 ? "s" : ""}
+              ({b.helpers} helper{b.helpers > 1 ? "s" : ""} · {b.hours} hr{b.hours > 1 ? "s" : ""}
               {b.extraTimeCharge ? " + extra" : ""})
             </span>
           </div>

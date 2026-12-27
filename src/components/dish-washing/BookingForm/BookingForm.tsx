@@ -137,7 +137,7 @@ export function BookingForm({ onStepChange }: Props) {
 
   return (
     <div 
-      className="bg-white rounded-xl overflow-hidden flex flex-col h-full min-h-[600px]"
+      className="bg-white rounded-xl overflow-hidden flex flex-col h-full min-h-150"
       style={{ boxShadow: 'rgba(0, 0, 0, 0.02) 0px 1px 3px 0px, rgba(27, 31, 35, 0.15) 0px 0px 0px 1px' }}
     >
       {/* Header with HelpNow warm theme */}
@@ -560,7 +560,7 @@ export function BookingForm({ onStepChange }: Props) {
             </motion.div>
           )}
 
-          {/* ================= STEP 2: Service Details (Select Maids & Duration) ================= */}
+          {/* ================= STEP 2: Service Details (Select Helpers & Duration) ================= */}
           {step === 2 && !isBooked && (
             <motion.div
               key="step2"
@@ -582,14 +582,14 @@ export function BookingForm({ onStepChange }: Props) {
                         <div className="w-6 h-6 rounded-full bg-[#fff6e8] flex items-center justify-center">
                           <Sparkles className="w-3.5 h-3.5 text-[#b5730f]" />
                         </div>
-                        Select Maids & Duration
+                        Select Helpers & Duration
                       </h3>
                       <p className="text-blue-600 text-[11px] mt-0.5 font-semibold">
                         Transparent hourly pricing with flexible extra time support
                       </p>
                     </div>
                     <div className="bg-[#fff6e8] border border-[#f5a623]/30 px-3 py-1 text-[11px] font-bold text-[#b5730f] shrink-0 rounded">
-                      ₹{baseRatePerHour} / hr per maid
+                      ₹{baseRatePerHour} / hr per helper
                     </div>
                   </div>
 
@@ -601,14 +601,14 @@ export function BookingForm({ onStepChange }: Props) {
                     }} 
                     className="space-y-5"
                   >
-                    {/* Maid Count & Home Size Selection */}
+                    {/* Helper Count & Home Size Selection */}
                     <div>
                       <div className="flex items-center justify-between mb-2">
                         <label className="block text-[11px] font-bold text-slate-900">
-                          Number of Verified Maids Needed <span className="text-red-500">*</span>
+                          Number of Verified Helpers Needed <span className="text-red-500">*</span>
                         </label>
                         <span className="text-[11px] font-bold text-[#b5730f]">
-                          {PROPERTY_OPTIONS.find((p) => p.id === selectedProperty)?.name} ({maids} {maids > 1 ? "Maids" : "Maid"})
+                          {PROPERTY_OPTIONS.find((p) => p.id === selectedProperty)?.name} ({maids} {maids > 1 ? "Helpers" : "Helper"})
                         </span>
                       </div>
                       <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
@@ -622,7 +622,7 @@ export function BookingForm({ onStepChange }: Props) {
                                 setSelectedProperty(opt.id);
                                 setMaids(opt.maids);
                               }}
-                              className={`py-2 px-1.5 border text-center transition-all cursor-pointer rounded flex flex-col justify-center min-h-[52px] ${
+                              className={`py-2 px-1.5 border text-center transition-all cursor-pointer rounded flex flex-col justify-center min-h-13 ${
                                 isSelected
                                   ? "border-[#f5a623] bg-[#fff6e8]/50 text-slate-900 font-bold ring-1 ring-[#f5a623]"
                                   : "border-slate-200 bg-white text-slate-700 font-medium hover:border-slate-300"
@@ -634,7 +634,7 @@ export function BookingForm({ onStepChange }: Props) {
                                   isSelected ? "text-[#b5730f] font-semibold" : "text-slate-400 font-normal"
                                 }`}
                               >
-                                {opt.maids} Maid{opt.maids > 1 ? "s" : ""}
+                                {opt.maids} Helper{opt.maids > 1 ? "s" : ""}
                               </div>
                             </button>
                           );
@@ -644,7 +644,7 @@ export function BookingForm({ onStepChange }: Props) {
 
                     {/* Hours Needed Selection (Fixed Base Rate Cards) */}
                     <div>
-                      <label className="block text-[11px] font-bold text-slate-900 mb-2 flex items-center justify-between">
+                      <label className="text-[11px] font-bold text-slate-900 mb-2 flex items-center justify-between">
                         <span>Required Working Hours <span className="text-red-500">*</span></span>
                         <span className="text-[11px] font-bold text-[#b5730f]">{hours} Hour{hours > 1 ? "s" : ""} Selected</span>
                       </label>
@@ -659,7 +659,7 @@ export function BookingForm({ onStepChange }: Props) {
                                 setIsOtherHours(false);
                                 setHours(h);
                               }}
-                              className={`py-2 px-1.5 border text-center transition-all cursor-pointer rounded flex flex-col justify-center min-h-[52px] ${
+                              className={`py-2 px-1.5 border text-center transition-all cursor-pointer rounded flex flex-col justify-center min-h-13 ${
                                 isSelected
                                   ? "border-[#f5a623] bg-[#fff6e8]/50 text-slate-900 font-bold ring-1 ring-[#f5a623]"
                                   : "border-slate-200 bg-white text-slate-700 font-medium hover:border-slate-300"
@@ -680,7 +680,7 @@ export function BookingForm({ onStepChange }: Props) {
                             setIsOtherHours(true);
                             if (hours <= 4) setHours(5);
                           }}
-                          className={`py-2 px-1.5 border text-center transition-all cursor-pointer rounded flex flex-col justify-center min-h-[52px] ${
+                          className={`py-2 px-1.5 border text-center transition-all cursor-pointer rounded flex flex-col justify-center min-h-13 ${
                             isOtherHours
                               ? "border-[#f5a623] bg-[#fff6e8]/50 text-slate-900 font-bold ring-1 ring-[#f5a623]"
                               : "border-slate-200 bg-white text-slate-700 font-medium hover:border-slate-300"
@@ -783,7 +783,7 @@ export function BookingForm({ onStepChange }: Props) {
                               type="button"
                               key={task.name}
                               onClick={() => toggleTask(task.name)}
-                              className={`flex flex-col justify-between p-2.5 border text-left transition-all cursor-pointer rounded-lg min-h-[66px] ${
+                              className={`flex flex-col justify-between p-2.5 border text-left transition-all cursor-pointer rounded-lg min-h-16.5 ${
                                 checked
                                   ? "border-[#2563eb] bg-white text-slate-900 font-bold shadow-xs ring-1 ring-[#2563eb]"
                                   : "border-[#dbeafe] bg-white text-slate-700 font-medium hover:border-[#93c5fd] hover:bg-white"
@@ -797,7 +797,7 @@ export function BookingForm({ onStepChange }: Props) {
                                 >
                                   {checked && <Check className="w-3 h-3" strokeWidth={3} />}
                                 </div>
-                                <span className="text-[11px] font-semibold text-slate-900 leading-snug break-words">
+                                <span className="text-[11px] font-semibold text-slate-900 leading-snug wrap-break-word">
                                   {task.name}
                                 </span>
                               </div>
@@ -841,7 +841,7 @@ export function BookingForm({ onStepChange }: Props) {
                       <div className="flex items-baseline gap-1.5">
                         <span className="text-lg font-bold text-slate-900">₹{totalPrice}</span>
                         <span className="text-[11px] font-semibold text-red-500">
-                          ({PROPERTY_OPTIONS.find((p) => p.id === selectedProperty)?.name} · {maids} maid{maids > 1 ? "s" : ""} · {hours} hrs)
+                          ({PROPERTY_OPTIONS.find((p) => p.id === selectedProperty)?.name} · {maids} helper{maids > 1 ? "s" : ""} · {hours} hrs)
                         </span>
                       </div>
                     </div>
@@ -1007,7 +1007,7 @@ export function BookingForm({ onStepChange }: Props) {
                               className="w-full border border-slate-300 p-2 text-[12px] outline-none focus:border-[#f5a623] rounded"
                             />
                             <p className="text-[10px] text-slate-400">
-                              Our maid will arrive at your specified time.
+                              Our house help will arrive at your specified time.
                             </p>
                           </div>
                         ) : (
@@ -1149,42 +1149,42 @@ export function BookingForm({ onStepChange }: Props) {
                       <div className="flex flex-col gap-3">
                         <div className="flex items-start">
                           <span className="text-[10px] text-ink/60 font-bold w-24 md:w-28 shrink-0 mt-0.5">Full Name</span>
-                          <span className="text-[11px] font-medium text-[#4B1426] break-words">{personal.name || "—"}</span>
+                          <span className="text-[11px] font-medium text-[#4B1426] wrap-break-word">{personal.name || "—"}</span>
                         </div>
                         <div className="flex items-start">
                           <span className="text-[10px] text-ink/60 font-bold w-24 md:w-28 shrink-0 mt-0.5">WhatsApp No.</span>
-                          <span className="text-[11px] font-medium text-ink break-words">{personal.whatsapp ? `+91 ${personal.whatsapp}` : "—"}</span>
+                          <span className="text-[11px] font-medium text-ink wrap-break-word">{personal.whatsapp ? `+91 ${personal.whatsapp}` : "—"}</span>
                         </div>
                         <div className="flex items-start">
                           <span className="text-[10px] text-ink/60 font-bold w-24 md:w-28 shrink-0 mt-0.5">Email Address</span>
-                          <span className="text-[11px] font-medium text-blue-600 break-words flex-1">{personal.email || "—"}</span>
+                          <span className="text-[11px] font-medium text-blue-600 wrap-break-word flex-1">{personal.email || "—"}</span>
                         </div>
                         <div className="flex items-start">
                           <span className="text-[10px] text-ink/60 font-bold w-24 md:w-28 shrink-0 mt-0.5">Address</span>
-                          <span className="text-[11px] font-medium text-ink leading-relaxed break-words flex-1">{personal.address || "—"}</span>
+                          <span className="text-[11px] font-medium text-ink leading-relaxed wrap-break-word flex-1">{personal.address || "—"}</span>
                         </div>
                       </div>
                       {/* Right Column */}
                       <div className="flex flex-col gap-3">
                         <div className="flex items-start">
                           <span className="text-[10px] text-ink/60 font-bold w-24 md:w-28 shrink-0 mt-0.5">City</span>
-                          <span className="text-[11px] font-medium text-ink break-words">{personal.city || "—"}</span>
+                          <span className="text-[11px] font-medium text-ink wrap-break-word">{personal.city || "—"}</span>
                         </div>
                         <div className="flex items-start">
                           <span className="text-[10px] text-ink/60 font-bold w-24 md:w-28 shrink-0 mt-0.5">State</span>
-                          <span className="text-[11px] font-medium text-ink break-words">{personal.state || "—"}</span>
+                          <span className="text-[11px] font-medium text-ink wrap-break-word">{personal.state || "—"}</span>
                         </div>
                         <div className="flex items-start">
                           <span className="text-[10px] text-ink/60 font-bold w-24 md:w-28 shrink-0 mt-0.5">Pincode</span>
-                          <span className="text-[11px] font-medium text-ink break-words">{personal.pincode || "—"}</span>
+                          <span className="text-[11px] font-medium text-ink wrap-break-word">{personal.pincode || "—"}</span>
                         </div>
                         <div className="flex items-start">
                           <span className="text-[10px] text-ink/60 font-bold w-24 md:w-28 shrink-0 mt-0.5">Language</span>
-                          <span className="text-[11px] font-medium text-ink break-words">{personal.language || "English"}</span>
+                          <span className="text-[11px] font-medium text-ink wrap-break-word">{personal.language || "English"}</span>
                         </div>
                         <div className="flex items-start">
                           <span className="text-[10px] text-ink/60 font-bold w-24 md:w-28 shrink-0 mt-0.5">Alternate No.</span>
-                          <span className="text-[11px] font-medium text-ink break-words">{personal.altNumber ? `+91 ${personal.altNumber}` : "Not Provided"}</span>
+                          <span className="text-[11px] font-medium text-ink wrap-break-word">{personal.altNumber ? `+91 ${personal.altNumber}` : "Not Provided"}</span>
                         </div>
                       </div>
                     </div>
@@ -1212,25 +1212,25 @@ export function BookingForm({ onStepChange }: Props) {
                       <div className="flex flex-col gap-3">
                         <div className="flex items-start">
                           <span className="text-[10px] text-ink/60 font-bold w-24 md:w-28 shrink-0 mt-0.5">Category</span>
-                          <span className="text-[11px] font-medium text-[#4B1426] break-words">HelpNow Cleaning</span>
+                          <span className="text-[11px] font-medium text-[#4B1426] wrap-break-word">HelpNow Cleaning</span>
                         </div>
                         <div className="flex items-start">
                           <span className="text-[10px] text-ink/60 font-bold w-24 md:w-28 shrink-0 mt-0.5">Sub Category</span>
-                          <span className="text-[11px] font-medium text-ink break-words">Dish Washing Service</span>
+                          <span className="text-[11px] font-medium text-ink wrap-break-word">Dish Washing Service</span>
                         </div>
                         <div className="flex items-start">
-                          <span className="text-[10px] text-ink/60 font-bold w-24 md:w-28 shrink-0 mt-0.5">Home & Maids</span>
-                          <span className="text-[11px] font-medium text-ink break-words">
-                            {PROPERTY_OPTIONS.find((p) => p.id === selectedProperty)?.name} ({maids} Verified Maid{maids > 1 ? "s" : ""})
+                          <span className="text-[10px] text-ink/60 font-bold w-24 md:w-28 shrink-0 mt-0.5">Home & Helpers</span>
+                          <span className="text-[11px] font-medium text-ink wrap-break-word">
+                            {PROPERTY_OPTIONS.find((p) => p.id === selectedProperty)?.name} ({maids} Verified Helper{maids > 1 ? "s" : ""})
                           </span>
                         </div>
                         <div className="flex items-start">
                           <span className="text-[10px] text-ink/60 font-bold w-24 md:w-28 shrink-0 mt-0.5">Working Hours</span>
-                          <span className="text-[11px] font-medium text-ink break-words">{hours} Hours Selected</span>
+                          <span className="text-[11px] font-medium text-ink wrap-break-word">{hours} Hours Selected</span>
                         </div>
                         <div className="flex items-start">
                           <span className="text-[10px] text-ink/60 font-bold w-24 md:w-28 shrink-0 mt-0.5">Extra Protection</span>
-                          <span className="text-[11px] font-medium text-ink break-words">
+                          <span className="text-[11px] font-medium text-ink wrap-break-word">
                             {extraTime === "none" ? "none (₹0)" : extraTime === "30 mins" ? "+30 Mins Extra (+₹79)" : "+1 Hour Extra (+₹149)"}
                           </span>
                         </div>
@@ -1239,13 +1239,13 @@ export function BookingForm({ onStepChange }: Props) {
                       <div className="flex flex-col gap-3">
                         <div>
                           <span className="text-[10px] text-ink/60 font-bold block mb-0.5">Tasks</span>
-                          <span className="text-[11px] font-medium text-ink leading-relaxed block break-words">
+                          <span className="text-[11px] font-medium text-ink leading-relaxed block wrap-break-word">
                             {selectedTasks.length > 0 ? selectedTasks.join(", ") : "Dish Washing"}
                           </span>
                         </div>
                         <div>
                           <span className="text-[10px] text-ink/60 font-bold block mb-0.5">Pricing Model</span>
-                          <span className="text-[11px] font-medium text-emerald-600 block">₹159 / hr per maid · Pay after service completion</span>
+                          <span className="text-[11px] font-medium text-emerald-600 block">₹159 / hr per helper · Pay after service completion</span>
                         </div>
                       </div>
                     </div>
@@ -1306,7 +1306,7 @@ export function BookingForm({ onStepChange }: Props) {
                         ₹{totalPrice}
                       </span>
                       <span className="block text-[10px] text-slate-500 font-medium">
-                        ({PROPERTY_OPTIONS.find((p) => p.id === selectedProperty)?.name} · {maids} {maids > 1 ? "maids" : "maid"} · {hours} hrs{extraTime !== "none" ? ` + ${extraTime}` : ""})
+                        ({PROPERTY_OPTIONS.find((p) => p.id === selectedProperty)?.name} · {maids} {maids > 1 ? "helpers" : "helper"} · {hours} hrs{extraTime !== "none" ? ` + ${extraTime}` : ""})
                       </span>
                     </div>
                   </div>
@@ -1324,7 +1324,7 @@ export function BookingForm({ onStepChange }: Props) {
                 </div>
 
                 {/* Footer Controls */}
-                <div className="border-t border-black/5 p-4 flex items-center justify-between gap-4 bg-black/[0.01]">
+                <div className="border-t border-black/5 p-4 flex items-center justify-between gap-4 bg-black/1">
                   <button 
                     type="button" 
                     onClick={() => setStep(3)} 
@@ -1360,7 +1360,7 @@ export function BookingForm({ onStepChange }: Props) {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.3 }}
-              className="bg-white p-8 md:p-12 text-center flex flex-col items-center justify-center min-h-[500px]"
+              className="bg-white p-8 md:p-12 text-center flex flex-col items-center justify-center min-h-125"
             >
               <div className="w-24 h-24 mb-4">
                 <DotLottieReact
@@ -1375,10 +1375,10 @@ export function BookingForm({ onStepChange }: Props) {
               </div>
 
               <h3 className="text-2xl font-bold text-slate-900 mb-1">
-                Dish Washing Maid Booked!
+                Dish Washing House Help Booked!
               </h3>
               <p className="text-slate-500 text-xs max-w-sm mb-6 leading-relaxed">
-                Thank you, <strong className="text-slate-900">{personal.name || "Customer"}</strong>. Your background-verified maid details and live tracking link have been sent to <strong className="text-slate-900">{personal.whatsapp ? `+91 ${personal.whatsapp}` : "your mobile number"}</strong>.
+                Thank you, <strong className="text-slate-900">{personal.name || "Customer"}</strong>. Your background-verified house help details and live tracking link have been sent to <strong className="text-slate-900">{personal.whatsapp ? `+91 ${personal.whatsapp}` : "your mobile number"}</strong>.
               </p>
 
               <div className="bg-slate-50 border border-slate-200 p-4 text-left w-full max-w-sm mb-6 text-[12px] space-y-2">
@@ -1397,7 +1397,7 @@ export function BookingForm({ onStepChange }: Props) {
                 <div className="flex justify-between text-slate-600">
                   <span>Team:</span>
                   <span className="font-semibold text-slate-900">
-                    {PROPERTY_OPTIONS.find((p) => p.id === selectedProperty)?.name} ({maids} Maid{maids > 1 ? "s" : ""}) · {hours} Hours
+                    {PROPERTY_OPTIONS.find((p) => p.id === selectedProperty)?.name} ({maids} Helper{maids > 1 ? "s" : ""}) · {hours} Hours
                   </span>
                 </div>
                 <div className="flex justify-between text-slate-600 pt-1 border-t border-slate-200">

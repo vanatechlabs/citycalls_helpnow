@@ -37,7 +37,7 @@ function Row({ label, value, tone = "text-slate-900", width = "100px" }: { label
   return (
     <div className="grid items-baseline" style={{ gridTemplateColumns: `${width} 1fr` }}>
       <span className="text-slate-500 text-[11px] font-medium">{label}</span>
-      <span className={`font-bold leading-snug break-words ${tone}`}>{value}</span>
+      <span className={`font-bold leading-snug wrap-break-word ${tone}`}>{value}</span>
     </div>
   );
 }
@@ -83,13 +83,13 @@ export function Step4({ b }: { b: HelpNowBooking }) {
         <ReviewCard icon={Sparkles} title="Service Details" onEdit={() => b.goTo(1)}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2.5 text-[11.5px]">
             <div className="space-y-2.5">
-              <Row width="110px" label="Category" value="HelpNow Maid Service" tone="text-[#800000]" />
+              <Row width="110px" label="Category" value="House Help Service" tone="text-[#800000]" />
               <Row width="110px" label="Service" value={service.name} />
               <Row
                 width="110px"
-                label="Maids & Duration"
+                label="Helpers & Duration"
                 tone="text-[#2563eb]"
-                value={`${b.helpers} Maid${b.helpers > 1 ? "s" : ""} · ${b.hours} Hour${b.hours > 1 ? "s" : ""}${extra && extra.charge ? ` (${extra.label.replace(" Extra", "")})` : ""}`}
+                value={`${b.helpers} Helper${b.helpers > 1 ? "s" : ""} · ${b.hours} Hour${b.hours > 1 ? "s" : ""}${extra && extra.charge ? ` (${extra.label.replace(" Extra", "")})` : ""}`}
               />
               <Row width="110px" label="Home Size" value={b.property.name} />
             </div>

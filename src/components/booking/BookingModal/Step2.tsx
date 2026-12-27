@@ -226,7 +226,7 @@ export function Step2({ b }: { b: HelpNowBooking }) {
                 </div>
                 <div className="text-[11px] font-semibold text-emerald-600">
                   {b.hours} hour{b.hours > 1 ? "s" : ""}
-                  {b.extraTimeCharge ? " + extra time" : ""} · {b.helpers} maid{b.helpers > 1 ? "s" : ""}
+                  {b.extraTimeCharge ? " + extra time" : ""} · {b.helpers} helper{b.helpers > 1 ? "s" : ""}
                 </div>
               </div>
 
