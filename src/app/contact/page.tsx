@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/layout/Navbar/Navbar";
 import { Footer } from "@/components/layout/Footer/Footer";
+import { fetchHelpNowHome } from "@/lib/api/helpNowHome";
 import { HelpNowContact } from "@/components/contact/HelpNowContact";
 import { OfficesMap } from "@/components/contact/OfficesMap";
 import { SeoJsonLd } from "@/components/seo/SeoJsonLd";
@@ -20,7 +21,9 @@ export function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default function HelpNowContactPage() {
+export default async function HelpNowContactPage() {
+  // Admin → Help Now → Footer (null keeps the built-in footer).
+  const home = await fetchHelpNowHome();
   return (
     <div className="min-h-screen bg-[#fafafa] text-slate-900" style={{ fontFamily: "var(--font-inter), ui-sans-serif, system-ui, sans-serif" }}>
       <SeoJsonLd path="/contact" />
@@ -48,7 +51,7 @@ export default function HelpNowContactPage() {
 
       <HelpNowContact />
       <OfficesMap />
-      <Footer />
+      <Footer content={home?.footer} />
     </div>
   );
 }

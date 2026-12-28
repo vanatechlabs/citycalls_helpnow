@@ -8,6 +8,7 @@ import { ServiceBookingSection } from "@/components/services/ServiceBookingSecti
 import { MoreServices, ServiceFaq, ServiceIncluded, ServiceSteps } from "@/components/services/ServiceDetails/ServiceDetails";
 import { findHelpNowService, helpNowServices } from "@/data/helpNowServices";
 import { fetchHelpNowServiceHero } from "@/lib/api/helpNowServiceHero";
+import { fetchHelpNowHome } from "@/lib/api/helpNowHome";
 import { fetchHelpNowRates } from "@/lib/api/helpNowRates";
 import { SeoJsonLd } from "@/components/seo/SeoJsonLd";
 import { buildHelpNowMetadata } from "@/lib/seo/helpNowSeo";
@@ -41,7 +42,8 @@ export default async function HelpNowServicePage({ params }: PageProps<"/service
   const service = findHelpNowService(slug);
   if (!service) notFound();
   // Admin → Help Now → Service Page Hero; null keeps the built-in hero.
-  const hero = await fetchHelpNowServiceHero(service.slug);
+  // Admin → Help Now → Footer (null keeps the built-in footer).
+  const [hero, home] = await Promise.all([fetchHelpNowServiceHero(service.slug), fetchHelpNowHome()]);
 
   return (
     <div className="min-h-screen bg-white text-slate-900" style={{ fontFamily: "var(--font-inter), ui-sans-serif, system-ui, sans-serif" }}>
@@ -54,7 +56,7 @@ export default async function HelpNowServicePage({ params }: PageProps<"/service
       <ServiceAreas />
       <ServiceFaq service={service} />
       <MoreServices current={service.slug} />
-      <Footer />
+      <Footer content={home?.footer} />
     </div>
   );
 }

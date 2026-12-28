@@ -80,6 +80,36 @@ export interface HelpNowPricingText {
   note: string;
 }
 
+export interface HelpNowFooterLink {
+  label: string;
+  href: string;
+}
+
+// Admin → Help Now → Footer: the footer on every page.
+export interface HelpNowFooter {
+  brandName: string;
+  brandBadge: string;
+  description: string;
+  socials: { facebook: string; instagram: string; twitter: string; youtube: string; linkedin: string };
+  helpTitle: string;
+  phone: string;
+  hours: string;
+  quickLinksHeading: string;
+  quickLinks: HelpNowFooterLink[];
+  servicesHeading: string;
+  services: HelpNowFooterLink[];
+  contactHeading: string;
+  email: string;
+  addresses: { address: string }[];
+  showApps: boolean;
+  appsHeading: string;
+  playStoreUrl: string;
+  appStoreUrl: string;
+  wordmark: string;
+  copyright: string;
+  bottomLinks: HelpNowFooterLink[];
+}
+
 export interface HelpNowHomeContent {
   hero: { slides: HelpNowHeroSlide[] };
   marquee: HelpNowMarquee | null;
@@ -89,6 +119,8 @@ export interface HelpNowHomeContent {
   popular: HelpNowPopular | null;
   steps: HelpNowSteps | null;
   pricing: HelpNowPricingText | null;
+  // Missing from an API older than the footer section.
+  footer?: HelpNowFooter;
   testimonials: HelpNowTestimonial[];
 }
 

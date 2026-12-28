@@ -15,6 +15,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { helpNowServices } from "@/data/helpNowServices";
+import type { HelpNowFooter } from "@/lib/api/helpNowHome";
 const callIcon = "/assets/icons/call.png";
 const mapIcon = "/assets/icons/maps.png";
 const playIcon = "/assets/icons/play.png";
@@ -48,7 +49,71 @@ const iconPop: Variants = {
   },
 };
 
-export function Footer() {
+// The footer as it was before it came from the admin — shown when the API
+// can't be reached (and matching the backend's defaults).
+const FOOTER_DEFAULTS: HelpNowFooter = {
+  brandName: "HelpNow",
+  brandBadge: "HelpNow",
+  description: "Trusted home and maid services in Ghaziabad — verified helpers, transparent hourly pricing, doorstep convenience.",
+  socials: { facebook: "#", instagram: "#", twitter: "#", youtube: "#", linkedin: "#" },
+  helpTitle: "Need Help? Call Us",
+  phone: "+91 74288 08884",
+  hours: "Mon - Sun: 8:00 AM - 8:00 PM",
+  quickLinksHeading: "Quick Links",
+  quickLinks: [
+    { label: "Home", href: "/" },
+    { label: "About Us", href: "#about" },
+    { label: "Services", href: "#services" },
+    { label: "How It Works", href: "#how-it-works" },
+    { label: "Happy Reviews", href: "#reviews" },
+    { label: "Contact Us", href: "/contact" },
+    { label: "Terms & Conditions", href: "#" },
+    { label: "Privacy Policy", href: "#" },
+    { label: "Refund & Cancellation", href: "#" },
+  ],
+  servicesHeading: "Popular Services",
+  // Every Help Now service page.
+  services: helpNowServices.map((s) => ({ label: s.name, href: `/services/${s.slug}` })),
+  contactHeading: "Get In Touch",
+  email: "hello@citycalls.in",
+  addresses: [
+    { address: "First Floor, A 24, A Block, Sector 63, Noida, Uttar Pradesh 201301" },
+    { address: "Sector 10, Raj Nagar, Ghaziabad, Uttar Pradesh 201002" },
+  ],
+  showApps: true,
+  appsHeading: "Download Our App",
+  playStoreUrl: "#",
+  appStoreUrl: "#",
+  wordmark: "helpnow",
+  copyright: "A Part of CityCalls. All rights reserved.",
+  bottomLinks: [
+    { label: "Privacy Policy", href: "#" },
+    { label: "Terms & Conditions", href: "#" },
+    { label: "Refund Policy", href: "#" },
+  ],
+};
+
+const SOCIAL_ICONS = { facebook: Facebook, instagram: Instagram, twitter: Twitter, youtube: Youtube, linkedin: Linkedin } as const;
+
+// "+91 74288 08884" → "tel:+917428808884"
+function telHref(phone: string) {
+  const digits = phone.replace(/\D/g, "");
+  return `tel:+${digits.length === 10 ? `91${digits}` : digits}`;
+}
+
+// A same-site page link goes through next/link; #anchors and other sites don't.
+function FooterLink({ href, className, children }: { href: string; className: string; children: React.ReactNode }) {
+  if (href.startsWith("/") && !href.includes("#")) {
+    return <Link href={href} className={className}>{children}</Link>;
+  }
+  const external = /^https?:\/\//i.test(href);
+  return <a href={href} className={className} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{children}</a>;
+}
+
+// Admin → Website Section → Help Now → Footer (`content`); the built-in text
+// when the API can't be reached.
+export function Footer({ content }: { content?: HelpNowFooter | null }) {
+  const f = content ?? FOOTER_DEFAULTS;
   const footerRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: footerRef,
@@ -59,20 +124,16 @@ export function Footer() {
   const x = useTransform(scrollYProgress, [0, 1], ["-25%", "25%"]);
   const smoothX = useSpring(x, { stiffness: 90, damping: 25, mass: 0.5 });
 
-  const quickLinks = [
-    { label: "Home", href: "/" },
-    { label: "About Us", href: "#about" },
-    { label: "Services", href: "#services" },
-    { label: "How It Works", href: "#how-it-works" },
-    { label: "Happy Reviews", href: "#reviews" },
-    { label: "Contact Us", href: "/contact" },
-    { label: "Terms & Conditions", href: "#" },
-    { label: "Privacy Policy", href: "#" },
-    { label: "Refund & Cancellation", href: "#" },
+  const quickLinks = f.quickLinks;
+  const popularServices = f.services;
+  const socials = (Object.keys(SOCIAL_ICONS) as (keyof typeof SOCIAL_ICONS)[])
+    .filter((key) => f.socials[key])
+    .map((key) => ({ key, href: f.socials[key], Icon: SOCIAL_ICONS[key] }));
+  const apps = [
+    { href: f.playStoreUrl, src: playIcon, alt: "Get it on Google Play" },
+    { href: f.appStoreUrl, src: appleIcon, alt: "Download on the App Store" },
   ];
-
-  // Every Help Now service page.
-  const popularServices = helpNowServices.map((s) => ({ label: s.name, href: `/services/${s.slug}` }));
+  const linkCls = "text-white/80 hover:text-[#f5a623] transition-colors duration-200 flex items-center gap-2 group w-max";
 
   return (
     <footer
@@ -108,29 +169,33 @@ export function Footer() {
                   className="h-8 w-auto object-contain filter brightness-0 invert"
                 />
               </a>
-              <span className="text-[11px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[#f5a623]/15 text-[#f5a623] border border-[#f5a623]/30">
-                HelpNow
-              </span>
+              {f.brandBadge && (
+                <span className="text-[11px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[#f5a623]/15 text-[#f5a623] border border-[#f5a623]/30">
+                  {f.brandBadge}
+                </span>
+              )}
             </div>
 
-            <motion.p
-              variants={fadeUp}
-              className="mt-5 text-[13.5px] leading-relaxed text-white/80 max-w-sm font-medium"
-            >
-              Trusted home and maid services in Ghaziabad — verified helpers, transparent
-              hourly pricing, doorstep convenience.
-            </motion.p>
+            {f.description && (
+              <motion.p
+                variants={fadeUp}
+                className="mt-5 text-[13.5px] leading-relaxed text-white/80 max-w-sm font-medium"
+              >
+                {f.description}
+              </motion.p>
+            )}
 
             {/* Social Icons */}
             <motion.div variants={container} className="mt-6 flex gap-2.5">
-              {[Facebook, Instagram, Twitter, Youtube, Linkedin].map((Icon, i) => (
+              {socials.map(({ key, href, Icon }) => (
                 <motion.a
-                  key={i}
+                  key={key}
                   variants={iconPop}
                   whileHover={{ scale: 1.15, y: -3 }}
                   whileTap={{ scale: 0.9 }}
-                  href="#"
-                  aria-label="Social"
+                  href={href}
+                  {...(/^https?:\/\//i.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  aria-label={key}
                   className="grid place-items-center h-9 w-9 rounded-full border border-white/10 bg-white/[0.03] text-[#f5a623] hover:bg-[#f5a623] hover:border-[#f5a623] hover:text-black transition-all duration-200 cursor-pointer"
                 >
                   <Icon size={16} />
@@ -154,14 +219,14 @@ export function Footer() {
                 className="h-11 w-11 object-contain shrink-0"
               />
               <div>
-                <p className="text-white text-[12.5px] font-semibold">Need Help? Call Us</p>
+                {f.helpTitle && <p className="text-white text-[12.5px] font-semibold">{f.helpTitle}</p>}
                 <a
-                  href="tel:+917428808884"
+                  href={telHref(f.phone)}
                   className="text-[#f5a623] text-lg font-bold mt-0.5 tracking-wide block hover:underline"
                 >
-                  +91 74288 08884
+                  {f.phone}
                 </a>
-                <p className="text-white/60 text-[11px] mt-0.5 font-medium">Mon - Sun: 8:00 AM - 8:00 PM</p>
+                {f.hours && <p className="text-white/60 text-[11px] mt-0.5 font-medium">{f.hours}</p>}
               </div>
             </motion.div>
           </motion.div>
@@ -169,7 +234,7 @@ export function Footer() {
           {/* 2. Quick Links */}
           <motion.div variants={fadeUp}>
             <h4 className="text-white font-bold text-[14.5px] tracking-wide uppercase mb-5 relative pb-2.5 inline-block">
-              Quick Links
+              {f.quickLinksHeading}
               <motion.span
                 initial={{ scaleX: 0 }}
                 whileInView={{ scaleX: 1 }}
@@ -179,31 +244,12 @@ export function Footer() {
               />
             </h4>
             <motion.ul variants={container} className="space-y-3.5 text-[13.5px]">
-              {quickLinks.map((item) => (
-                <motion.li key={item.label} variants={staggerItem}>
-                  {item.href.startsWith("#") ? (
-                    <a
-                      href={item.href}
-                      className="text-white/80 hover:text-[#f5a623] transition-colors duration-200 flex items-center gap-2 group w-max"
-                    >
-                      <ChevronRight
-                        size={13}
-                        className="text-[#f5a623] transition-transform group-hover:translate-x-1"
-                      />
-                      {item.label}
-                    </a>
-                  ) : (
-                    <Link
-                      href={item.href}
-                      className="text-white/80 hover:text-[#f5a623] transition-colors duration-200 flex items-center gap-2 group w-max"
-                    >
-                      <ChevronRight
-                        size={13}
-                        className="text-[#f5a623] transition-transform group-hover:translate-x-1"
-                      />
-                      {item.label}
-                    </Link>
-                  )}
+              {quickLinks.map((item, i) => (
+                <motion.li key={`${item.label}-${i}`} variants={staggerItem}>
+                  <FooterLink href={item.href} className={linkCls}>
+                    <ChevronRight size={13} className="text-[#f5a623] transition-transform group-hover:translate-x-1" />
+                    {item.label}
+                  </FooterLink>
                 </motion.li>
               ))}
             </motion.ul>
@@ -212,7 +258,7 @@ export function Footer() {
           {/* 3. Popular Services */}
           <motion.div variants={fadeUp}>
             <h4 className="text-white font-bold text-[14.5px] tracking-wide uppercase mb-5 relative pb-2.5 inline-block">
-              Popular Services
+              {f.servicesHeading}
               <motion.span
                 initial={{ scaleX: 0 }}
                 whileInView={{ scaleX: 1 }}
@@ -222,31 +268,12 @@ export function Footer() {
               />
             </h4>
             <motion.ul variants={container} className="space-y-3.5 text-[13.5px]">
-              {popularServices.map((s) => (
-                <motion.li key={s.label} variants={staggerItem}>
-                  {s.href.startsWith("/") && !s.href.includes("#") ? (
-                    <Link
-                      href={s.href}
-                      className="text-white/80 hover:text-[#f5a623] transition-colors duration-200 flex items-center gap-2 group w-max"
-                    >
-                      <ChevronRight
-                        size={13}
-                        className="text-[#f5a623] transition-transform group-hover:translate-x-1"
-                      />
-                      {s.label}
-                    </Link>
-                  ) : (
-                    <a
-                      href={s.href}
-                      className="text-white/80 hover:text-[#f5a623] transition-colors duration-200 flex items-center gap-2 group w-max"
-                    >
-                      <ChevronRight
-                        size={13}
-                        className="text-[#f5a623] transition-transform group-hover:translate-x-1"
-                      />
-                      {s.label}
-                    </a>
-                  )}
+              {popularServices.map((s, i) => (
+                <motion.li key={`${s.label}-${i}`} variants={staggerItem}>
+                  <FooterLink href={s.href} className={linkCls}>
+                    <ChevronRight size={13} className="text-[#f5a623] transition-transform group-hover:translate-x-1" />
+                    {s.label}
+                  </FooterLink>
                 </motion.li>
               ))}
             </motion.ul>
@@ -255,7 +282,7 @@ export function Footer() {
           {/* 4. Get in Touch & Download Our App */}
           <motion.div variants={fadeUp} className="relative">
             <h4 className="text-white font-bold text-[14.5px] tracking-wide uppercase mb-5 relative pb-2.5 inline-block">
-              Get In Touch
+              {f.contactHeading}
               <motion.span
                 initial={{ scaleX: 0 }}
                 whileInView={{ scaleX: 1 }}
@@ -267,34 +294,31 @@ export function Footer() {
             <motion.ul variants={container} className="space-y-4 text-[13.5px]">
               <motion.li variants={staggerItem} className="flex gap-2.5 items-start">
                 <Phone size={17} className="text-[#f5a623] shrink-0 mt-0.5" />
-                <a href="tel:+917428808884" className="text-white/90 hover:text-[#f5a623] transition-colors">
-                  +91 74288 08884
+                <a href={telHref(f.phone)} className="text-white/90 hover:text-[#f5a623] transition-colors">
+                  {f.phone}
                 </a>
               </motion.li>
-              <motion.li variants={staggerItem} className="flex gap-2.5 items-start">
-                <Mail size={17} className="text-[#f5a623] shrink-0 mt-0.5" />
-                <a href="mailto:hello@citycalls.in" className="text-white/90 hover:text-[#f5a623] transition-colors">
-                  hello@citycalls.in
-                </a>
-              </motion.li>
-              <motion.li variants={staggerItem} className="flex gap-2.5 items-start">
-                <MapPin size={17} className="text-[#f5a623] shrink-0 mt-0.5" />
-                <span className="text-white/80 leading-relaxed max-w-[220px]">
-                  First Floor, A 24, A Block, Sector 63, Noida, Uttar Pradesh 201301
-                </span>
-              </motion.li>
-              <motion.li variants={staggerItem} className="flex gap-2.5 items-start">
-                <MapPin size={17} className="text-[#f5a623] shrink-0 mt-0.5" />
-                <span className="text-white/80 leading-relaxed max-w-[220px]">
-                  Sector 10, Raj Nagar, Ghaziabad, Uttar Pradesh 201002
-                </span>
-              </motion.li>
+              {f.email && (
+                <motion.li variants={staggerItem} className="flex gap-2.5 items-start">
+                  <Mail size={17} className="text-[#f5a623] shrink-0 mt-0.5" />
+                  <a href={`mailto:${f.email}`} className="text-white/90 hover:text-[#f5a623] transition-colors">
+                    {f.email}
+                  </a>
+                </motion.li>
+              )}
+              {f.addresses.map(({ address }, i) => (
+                <motion.li key={i} variants={staggerItem} className="flex gap-2.5 items-start">
+                  <MapPin size={17} className="text-[#f5a623] shrink-0 mt-0.5" />
+                  <span className="text-white/80 leading-relaxed max-w-[220px]">{address}</span>
+                </motion.li>
+              ))}
             </motion.ul>
 
             {/* Download Our App */}
+            {f.showApps && (
             <motion.div variants={fadeUp} className="mt-7">
               <h4 className="text-white font-bold text-[13px] tracking-wide uppercase mb-4 relative pb-2 inline-block">
-                Download Our App
+                {f.appsHeading}
                 <motion.span
                   initial={{ scaleX: 0 }}
                   whileInView={{ scaleX: 1 }}
@@ -304,34 +328,22 @@ export function Footer() {
                 />
               </h4>
               <motion.div variants={container} className="flex gap-3">
-                <motion.a
-                  variants={staggerItem}
-                  whileHover={{ scale: 1.05, y: -2 }}
-                  whileTap={{ scale: 0.95 }}
-                  href="#"
-                  className="block"
-                >
-                  <img
-                    src={playIcon}
-                    alt="Get it on Google Play"
-                    className="h-9 w-auto object-contain rounded-md"
-                  />
-                </motion.a>
-                <motion.a
-                  variants={staggerItem}
-                  whileHover={{ scale: 1.05, y: -2 }}
-                  whileTap={{ scale: 0.95 }}
-                  href="#"
-                  className="block"
-                >
-                  <img
-                    src={appleIcon}
-                    alt="Download on the App Store"
-                    className="h-9 w-auto object-contain rounded-md"
-                  />
-                </motion.a>
+                {apps.map((app) => (
+                  <motion.a
+                    key={app.alt}
+                    variants={staggerItem}
+                    whileHover={{ scale: 1.05, y: -2 }}
+                    whileTap={{ scale: 0.95 }}
+                    href={app.href || "#"}
+                    {...(/^https?:\/\//i.test(app.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="block"
+                  >
+                    <img src={app.src} alt={app.alt} className="h-9 w-auto object-contain rounded-md" />
+                  </motion.a>
+                ))}
               </motion.div>
             </motion.div>
+            )}
 
             {/* Subtle background map decoration */}
             <motion.img
@@ -347,6 +359,7 @@ export function Footer() {
         </div>
 
         {/* ── GIANT SIGNATURE SCROLL-DRIVEN "helpnow" WORDMARK (Left to Right Parallax) ── */}
+        {f.wordmark && (
         <div className="w-full overflow-hidden flex justify-center select-none pointer-events-none mt-10 -mb-4 sm:-mb-6 md:-mb-8 leading-[0.75] relative">
           <motion.div
             style={{ x: smoothX }}
@@ -360,7 +373,7 @@ export function Footer() {
                 fontFamily: "'Plus Jakarta Sans', sans-serif",
               }}
             >
-              helpnow
+              {f.wordmark}
             </span>
             <span
               className="font-black text-center whitespace-nowrap lowercase tracking-tighter select-none hidden md:inline-block"
@@ -370,10 +383,11 @@ export function Footer() {
                 fontFamily: "'Plus Jakarta Sans', sans-serif",
               }}
             >
-              helpnow
+              {f.wordmark}
             </span>
           </motion.div>
         </div>
+        )}
 
         {/* Bottom Bar */}
         <motion.div
@@ -385,21 +399,18 @@ export function Footer() {
         >
           <div className="pt-5 pb-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-white/70">
             <p>
-              © {new Date().getFullYear()} <strong className="text-white">HelpNow</strong> — A Part of CityCalls. All rights reserved.
+              © {new Date().getFullYear()} <strong className="text-white">{f.brandName}</strong>{f.copyright ? ` — ${f.copyright}` : ""}
             </p>
-            <div className="flex items-center gap-4">
-              <a href="#" className="hover:text-[#f5a623] transition-colors">
-                Privacy Policy
-              </a>
-              <span className="w-px h-3 bg-[#f5a623]" />
-              <a href="#" className="hover:text-[#f5a623] transition-colors">
-                Terms & Conditions
-              </a>
-              <span className="w-px h-3 bg-[#f5a623]" />
-              <a href="#" className="hover:text-[#f5a623] transition-colors">
-                Refund Policy
-              </a>
-            </div>
+            {f.bottomLinks.length > 0 && (
+              <div className="flex flex-wrap items-center justify-center gap-4">
+                {f.bottomLinks.map((l, i) => (
+                  <span key={`${l.label}-${i}`} className="flex items-center gap-4">
+                    {i > 0 && <span className="w-px h-3 bg-[#f5a623]" />}
+                    <FooterLink href={l.href} className="hover:text-[#f5a623] transition-colors">{l.label}</FooterLink>
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
         </motion.div>
       </motion.div>

@@ -37,7 +37,7 @@ export default async function HomePage() {
       <Reviews testimonials={content ? content.testimonials : undefined} />
       <DownloadApp />
       <Faq faq={content ? content.faq : undefined} />
-      <Footer />
+      <Footer content={content?.footer} />
     </div>
   );
 }
